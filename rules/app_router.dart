@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../view_models/auth/auth_view_model.dart';
+import '../view_models/owner/laporan/keuangan/laba_rugi_view_model.dart';
+import '../view_models/owner/laporan/laporan_ringkasan_view_model.dart';
 import '../views/layouts/admin_layout.dart';
 import '../views/layouts/bidan_layout.dart';
 import '../views/layouts/staf_layout.dart';
@@ -886,7 +889,19 @@ GoRouter createRouter(AuthViewModel auth) {
         ),
         GoRoute(
           path: AppRoutes.ownerLaporanRingkasan,
-          builder: (context, state) => const OwnerLaporanRingkasanIndex(),
+          builder: (context, state) => ChangeNotifierProvider(
+            create: (_) => LaporanRingkasanViewModel()..muat(),
+            child: Consumer<LaporanRingkasanViewModel>(
+              builder: (_, vm, __) => OwnerLaporanRingkasanIndex(
+                data: vm.data,
+                sedangMemuat: vm.sedangMemuat,
+                pesanError: vm.pesanError,
+                onCobaLagi: vm.muat,
+                onUbahPeriode: (dari, sampai) =>
+                    vm.muat(dari: dari, sampai: sampai),
+              ),
+            ),
+          ),
         ),
         GoRoute(
           path: AppRoutes.ownerLaporanEkspor,
@@ -934,7 +949,19 @@ GoRouter createRouter(AuthViewModel auth) {
         ),
         GoRoute(
           path: AppRoutes.ownerLaporanKeuanganLabaRugi,
-          builder: (context, state) => const OwnerLaporanKeuanganLabaRugiIndex(),
+          builder: (context, state) => ChangeNotifierProvider(
+            create: (_) => LabaRugiViewModel()..muat(),
+            child: Consumer<LabaRugiViewModel>(
+              builder: (_, vm, __) => OwnerLaporanKeuanganLabaRugiIndex(
+                data: vm.data,
+                sedangMemuat: vm.sedangMemuat,
+                pesanError: vm.pesanError,
+                onCobaLagi: vm.muat,
+                onUbahPeriode: (dari, sampai) =>
+                    vm.muat(dari: dari, sampai: sampai),
+              ),
+            ),
+          ),
         ),
         GoRoute(
           path: AppRoutes.ownerLaporanKunjunganHarian,

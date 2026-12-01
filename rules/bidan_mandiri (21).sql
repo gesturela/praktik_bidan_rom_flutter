@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost:3306
--- Generation Time: Nov 20, 2026 at 11:36 AM
+-- Generation Time: Dec 01, 2026 at 12:49 PM
 -- Server version: 10.11.19-MariaDB-log
 -- PHP Version: 8.3.30
 
@@ -28,6 +28,7 @@ SET time_zone = "+00:00";
 --
 
 CREATE TABLE `alergi_pasien` (
+  `id` int(10) UNSIGNED NOT NULL,
   `pasien_id` int(10) UNSIGNED NOT NULL,
   `nama_alergi` varchar(100) NOT NULL,
   `keterangan` text DEFAULT NULL
@@ -40,6 +41,7 @@ CREATE TABLE `alergi_pasien` (
 --
 
 CREATE TABLE `detail_pembelian_obat` (
+  `id` int(10) UNSIGNED NOT NULL,
   `pembelian_id` int(10) UNSIGNED NOT NULL,
   `obat_id` int(10) UNSIGNED NOT NULL,
   `jumlah` int(10) UNSIGNED NOT NULL,
@@ -64,7 +66,7 @@ CREATE TABLE `detail_transaksi` (
   `jumlah` int(10) UNSIGNED NOT NULL DEFAULT 1,
   `harga_satuan` decimal(12,2) NOT NULL COMMENT 'salinan harga saat pembayaran',
   `subtotal` decimal(12,2) NOT NULL
-) ;
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- --------------------------------------------------------
 
@@ -77,20 +79,6 @@ CREATE TABLE `jenis_imunisasi` (
   `nama_imunisasi` varchar(100) NOT NULL,
   `harga` decimal(12,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `jenis_imunisasi`
---
-
-INSERT INTO `jenis_imunisasi` (`id`, `nama_imunisasi`, `harga`) VALUES
-(1, 'Hepatitis B', 0.00),
-(2, 'BCG', 0.00),
-(3, 'Polio', 0.00),
-(4, 'DPT-HB-Hib', 0.00),
-(5, 'Campak-Rubela (MR)', 0.00),
-(6, 'PCV', 0.00),
-(7, 'Rotavirus', 0.00),
-(8, 'Td (Tetanus-difteri)', 0.00);
 
 -- --------------------------------------------------------
 
@@ -131,6 +119,7 @@ CREATE TABLE `kunjungan` (
 --
 
 CREATE TABLE `kunjungan_layanan` (
+  `id` int(10) UNSIGNED NOT NULL,
   `kunjungan_id` int(10) UNSIGNED NOT NULL,
   `layanan_id` int(10) UNSIGNED NOT NULL,
   `harga` decimal(12,2) NOT NULL
@@ -149,19 +138,6 @@ CREATE TABLE `layanan` (
   `aktif` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `layanan`
---
-
-INSERT INTO `layanan` (`id`, `nama_layanan`, `tarif`, `aktif`) VALUES
-(1, 'Imunisasi', 0.00, 1),
-(2, 'Kontrol Kehamilan (ANC)', 0.00, 1),
-(3, 'Persalinan', 0.00, 1),
-(4, 'Pemeriksaan Balita', 0.00, 1),
-(5, 'Konsultasi Gizi', 0.00, 1),
-(6, 'Pemeriksaan Cek Darah', 0.00, 1),
-(7, 'Pelayanan KB', 0.00, 1);
-
 -- --------------------------------------------------------
 
 --
@@ -174,18 +150,6 @@ CREATE TABLE `metode_kb` (
   `harga` decimal(12,2) NOT NULL DEFAULT 0.00
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `metode_kb`
---
-
-INSERT INTO `metode_kb` (`id`, `nama_metode`, `harga`) VALUES
-(1, 'Pil', 0.00),
-(2, 'Suntik 1 Bulan', 0.00),
-(3, 'Suntik 3 Bulan', 0.00),
-(4, 'Implan', 0.00),
-(5, 'IUD (AKDR)', 0.00),
-(6, 'Kondom', 0.00);
-
 -- --------------------------------------------------------
 
 --
@@ -197,13 +161,6 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) NOT NULL,
   `batch` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
-
---
--- Dumping data for table `migrations`
---
-
-INSERT INTO `migrations` (`id`, `migration`, `batch`) VALUES
-(1, '2026_11_19_133146_create_personal_access_tokens_table', 1);
 
 -- --------------------------------------------------------
 
@@ -241,6 +198,7 @@ CREATE TABLE `pasien` (
 --
 
 CREATE TABLE `pelayanan_kb` (
+  `id` int(10) UNSIGNED NOT NULL,
   `pemeriksaan_id` int(10) UNSIGNED NOT NULL,
   `metode_kb_id` int(10) UNSIGNED NOT NULL,
   `harga` decimal(12,2) NOT NULL DEFAULT 0.00,
@@ -269,6 +227,7 @@ CREATE TABLE `pembelian_obat` (
 --
 
 CREATE TABLE `pemberian_imunisasi` (
+  `id` int(10) UNSIGNED NOT NULL,
   `pemeriksaan_id` int(10) UNSIGNED NOT NULL,
   `jenis_imunisasi_id` int(10) UNSIGNED NOT NULL,
   `dosis_ke` tinyint(3) UNSIGNED NOT NULL DEFAULT 1,
@@ -311,16 +270,6 @@ CREATE TABLE `pengguna` (
   `aktif` tinyint(1) NOT NULL DEFAULT 1
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `pengguna`
---
-
-INSERT INTO `pengguna` (`id`, `peran_id`, `nama`, `username`, `kata_sandi`, `no_hp`, `aktif`) VALUES
-(1, 1, 'Admin Utama', 'admin', '$2y$12$.pYjXwDimgKY1ZU0RQx2zeIE7WfTlC/Z4un5hv42feLLMKz9hhxqi', NULL, 1),
-(2, 2, 'Bidan Siti', 'bidan', '$2y$12$P5BC/CxN1yygOS7TiG2RTeR8h/SAN06SLoziJtmuA2J/onXmmt76G', NULL, 1),
-(3, 3, 'Staf Kasir', 'staf', '$2y$12$kunymwVmg9tRUyHLKclQY.08MkIFE134IxDSYfgg6Xy1lOz7Z200u', NULL, 1),
-(4, 4, 'Pemilik Klinik', 'owner', '$2y$12$.pYjXwDimgKY1ZU0RQx2zeIE7WfTlC/Z4un5hv42feLLMKz9hhxqi', NULL, 1);
-
 -- --------------------------------------------------------
 
 --
@@ -348,16 +297,6 @@ CREATE TABLE `peran` (
   `keterangan` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `peran`
---
-
-INSERT INTO `peran` (`id`, `nama_peran`, `keterangan`) VALUES
-(1, 'admin', 'Kelola pengguna, data master, dan pengawasan data transaksional'),
-(2, 'bidan', 'Pemeriksaan, diagnosa, dan resep'),
-(3, 'staf', 'Pendaftaran/kasir, antrian, stok dan pembelian obat'),
-(4, 'owner', 'Pemilik praktik, memantau ringkasan keuangan dan laporan operasional');
-
 -- --------------------------------------------------------
 
 --
@@ -377,13 +316,6 @@ CREATE TABLE `personal_access_tokens` (
   `updated_at` timestamp NULL DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
---
--- Dumping data for table `personal_access_tokens`
---
-
-INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `name`, `token`, `abilities`, `last_used_at`, `expires_at`, `created_at`, `updated_at`) VALUES
-(16, 'App\\Models\\Pengguna', 1, 'flutter-app', '50ae321b97ac1223f7b8c96ec4d3cb8108d1e81570ef2a199fbb02bd634bc6a4', '[\"*\"]', '2026-11-20 04:34:11', NULL, '2026-11-20 03:45:15', '2026-11-20 04:34:11');
-
 -- --------------------------------------------------------
 
 --
@@ -391,6 +323,7 @@ INSERT INTO `personal_access_tokens` (`id`, `tokenable_type`, `tokenable_id`, `n
 --
 
 CREATE TABLE `resep_obat` (
+  `id` int(10) UNSIGNED NOT NULL,
   `pemeriksaan_id` int(10) UNSIGNED NOT NULL,
   `obat_id` int(10) UNSIGNED NOT NULL,
   `dosis` varchar(100) NOT NULL,
@@ -437,13 +370,15 @@ CREATE TABLE `transaksi` (
 -- Indexes for table `alergi_pasien`
 --
 ALTER TABLE `alergi_pasien`
-  ADD PRIMARY KEY (`pasien_id`,`nama_alergi`);
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_alergi_pasien_nama` (`pasien_id`,`nama_alergi`);
 
 --
 -- Indexes for table `detail_pembelian_obat`
 --
 ALTER TABLE `detail_pembelian_obat`
-  ADD PRIMARY KEY (`pembelian_id`,`obat_id`),
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_detail_pembelian_item` (`pembelian_id`,`obat_id`),
   ADD KEY `idx_detail_pembelian_obat` (`obat_id`);
 
 --
@@ -487,7 +422,8 @@ ALTER TABLE `kunjungan`
 -- Indexes for table `kunjungan_layanan`
 --
 ALTER TABLE `kunjungan_layanan`
-  ADD PRIMARY KEY (`kunjungan_id`,`layanan_id`),
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_kunjungan_layanan_item` (`kunjungan_id`,`layanan_id`),
   ADD KEY `idx_kunjungan_layanan_layanan` (`layanan_id`);
 
 --
@@ -528,7 +464,8 @@ ALTER TABLE `pasien`
 -- Indexes for table `pelayanan_kb`
 --
 ALTER TABLE `pelayanan_kb`
-  ADD PRIMARY KEY (`pemeriksaan_id`),
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_pelayanan_kb_pemeriksaan` (`pemeriksaan_id`),
   ADD KEY `idx_pelayanan_kb_metode` (`metode_kb_id`);
 
 --
@@ -544,7 +481,8 @@ ALTER TABLE `pembelian_obat`
 -- Indexes for table `pemberian_imunisasi`
 --
 ALTER TABLE `pemberian_imunisasi`
-  ADD PRIMARY KEY (`pemeriksaan_id`,`jenis_imunisasi_id`),
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_pemberian_imunisasi_item` (`pemeriksaan_id`,`jenis_imunisasi_id`),
   ADD KEY `idx_pemberian_imunisasi_jenis` (`jenis_imunisasi_id`);
 
 --
@@ -592,7 +530,8 @@ ALTER TABLE `personal_access_tokens`
 -- Indexes for table `resep_obat`
 --
 ALTER TABLE `resep_obat`
-  ADD PRIMARY KEY (`pemeriksaan_id`,`obat_id`),
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `uq_resep_obat_item` (`pemeriksaan_id`,`obat_id`),
   ADD KEY `idx_resep_obat_obat` (`obat_id`);
 
 --
@@ -617,6 +556,18 @@ ALTER TABLE `transaksi`
 --
 
 --
+-- AUTO_INCREMENT for table `alergi_pasien`
+--
+ALTER TABLE `alergi_pasien`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `detail_pembelian_obat`
+--
+ALTER TABLE `detail_pembelian_obat`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `detail_transaksi`
 --
 ALTER TABLE `detail_transaksi`
@@ -626,7 +577,7 @@ ALTER TABLE `detail_transaksi`
 -- AUTO_INCREMENT for table `jenis_imunisasi`
 --
 ALTER TABLE `jenis_imunisasi`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `kehamilan`
@@ -641,22 +592,28 @@ ALTER TABLE `kunjungan`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `kunjungan_layanan`
+--
+ALTER TABLE `kunjungan_layanan`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `layanan`
 --
 ALTER TABLE `layanan`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `metode_kb`
 --
 ALTER TABLE `metode_kb`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `migrations`
 --
 ALTER TABLE `migrations`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `obat`
@@ -671,9 +628,21 @@ ALTER TABLE `pasien`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
+-- AUTO_INCREMENT for table `pelayanan_kb`
+--
+ALTER TABLE `pelayanan_kb`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
 -- AUTO_INCREMENT for table `pembelian_obat`
 --
 ALTER TABLE `pembelian_obat`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `pemberian_imunisasi`
+--
+ALTER TABLE `pemberian_imunisasi`
   MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
@@ -686,7 +655,7 @@ ALTER TABLE `pemeriksaan`
 -- AUTO_INCREMENT for table `pengguna`
 --
 ALTER TABLE `pengguna`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `penyesuaian_stok`
@@ -698,13 +667,19 @@ ALTER TABLE `penyesuaian_stok`
 -- AUTO_INCREMENT for table `peran`
 --
 ALTER TABLE `peran`
-  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `personal_access_tokens`
 --
 ALTER TABLE `personal_access_tokens`
-  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=17;
+  MODIFY `id` bigint(20) UNSIGNED NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT for table `resep_obat`
+--
+ALTER TABLE `resep_obat`
+  MODIFY `id` int(10) UNSIGNED NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `supplier`

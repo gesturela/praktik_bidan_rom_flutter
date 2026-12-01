@@ -7,15 +7,16 @@ import '../../routes/app_routes.dart';
 import '../../view_models/auth/auth_view_model.dart';
 import '../partials/notifier.dart';
 
-/// Layout peran Admin. Dipakai oleh ShellRoute admin di app_router.dart.
+/// Layout peran Owner (hanya membaca laporan). Laporan dikelompokkan jadi 6 grup
+/// yang bisa dibuka/ditutup. Dipakai oleh ShellRoute owner di app_router.dart.
 ///
 /// File ini berdiri sendiri (tidak bergantung pada layout peran lain).
 ///  - Layar lebar  (>= Breakpoints.lg): sidebar tetap di kiri.
 ///  - Layar sempit (<  Breakpoints.lg): sidebar masuk ke Drawer (tombol menu).
-class AdminLayout extends StatelessWidget {
+class OwnerLayout extends StatelessWidget {
   final Widget child; // isi halaman (dari ShellRoute)
 
-  const AdminLayout({super.key, required this.child});
+  const OwnerLayout({super.key, required this.child});
 
   // ---------------------------------------------------------------------------
   // DAFTAR MENU
@@ -23,44 +24,79 @@ class AdminLayout extends StatelessWidget {
   static const List<_GrupMenu> _menu = [
     _GrupMenu(
       item: [
-        _ItemMenu('Dashboard', Icons.dashboard_outlined, AppRoutes.adminDashboard),
+        _ItemMenu('Dashboard', Icons.dashboard_outlined, AppRoutes.ownerDashboard),
+        _ItemMenu('Katalog Laporan', Icons.library_books_outlined, AppRoutes.ownerLaporan),
+        _ItemMenu('Ringkasan', Icons.summarize_outlined, AppRoutes.ownerLaporanRingkasan),
+        _ItemMenu('Ekspor', Icons.download_outlined, AppRoutes.ownerLaporanEkspor),
       ],
     ),
     _GrupMenu(
-      judul: 'Akun',
+      judul: 'Keuangan',
+      bisaDilipat: true,
       item: [
-        _ItemMenu('Peran', Icons.badge_outlined, AppRoutes.adminPeran),
-        _ItemMenu('Pengguna', Icons.manage_accounts_outlined, AppRoutes.adminPengguna),
+        _ItemMenu('Pendapatan Harian', Icons.payments_outlined, AppRoutes.ownerLaporanKeuanganPendapatanHarian),
+        _ItemMenu('Pendapatan Bulanan', Icons.payments_outlined, AppRoutes.ownerLaporanKeuanganPendapatanBulanan),
+        _ItemMenu('Pendapatan Tahunan', Icons.payments_outlined, AppRoutes.ownerLaporanKeuanganPendapatanTahunan),
+        _ItemMenu('Per Layanan', Icons.medical_services_outlined, AppRoutes.ownerLaporanKeuanganPerLayanan),
+        _ItemMenu('Per Obat', Icons.medication_outlined, AppRoutes.ownerLaporanKeuanganPerObat),
+        _ItemMenu('Per Metode Bayar', Icons.credit_card_outlined, AppRoutes.ownerLaporanKeuanganPerMetodeBayar),
+        _ItemMenu('Per Kasir', Icons.point_of_sale_outlined, AppRoutes.ownerLaporanKeuanganPerKasir),
+        _ItemMenu('Daftar Transaksi', Icons.receipt_long_outlined, AppRoutes.ownerLaporanKeuanganTransaksi),
+        _ItemMenu('Transaksi Batal', Icons.cancel_outlined, AppRoutes.ownerLaporanKeuanganTransaksiBatal),
+        _ItemMenu('Pengeluaran Pembelian', Icons.shopping_cart_outlined, AppRoutes.ownerLaporanKeuanganPengeluaranPembelian),
+        _ItemMenu('Laba Rugi', Icons.balance_outlined, AppRoutes.ownerLaporanKeuanganLabaRugi),
       ],
     ),
     _GrupMenu(
-      judul: 'Master Data',
+      judul: 'Kunjungan',
+      bisaDilipat: true,
       item: [
-        _ItemMenu('Layanan', Icons.medical_services_outlined, AppRoutes.adminLayanan),
-        _ItemMenu('Jenis Imunisasi', Icons.vaccines_outlined, AppRoutes.adminJenisImunisasi),
-        _ItemMenu('Metode KB', Icons.family_restroom_outlined, AppRoutes.adminMetodeKb),
-        _ItemMenu('Obat', Icons.medication_outlined, AppRoutes.adminObat),
-        _ItemMenu('Stok Obat', Icons.inventory_2_outlined, AppRoutes.adminObatStok),
-        _ItemMenu('Supplier', Icons.local_shipping_outlined, AppRoutes.adminSupplier),
+        _ItemMenu('Harian', Icons.today_outlined, AppRoutes.ownerLaporanKunjunganHarian),
+        _ItemMenu('Bulanan', Icons.calendar_month_outlined, AppRoutes.ownerLaporanKunjunganBulanan),
+        _ItemMenu('Per Layanan', Icons.medical_services_outlined, AppRoutes.ownerLaporanKunjunganPerLayanan),
+        _ItemMenu('Per Status', Icons.flag_outlined, AppRoutes.ownerLaporanKunjunganPerStatus),
+        _ItemMenu('Jam Sibuk', Icons.schedule_outlined, AppRoutes.ownerLaporanKunjunganJamSibuk),
+        _ItemMenu('Waktu Tunggu', Icons.hourglass_empty_outlined, AppRoutes.ownerLaporanKunjunganWaktuTunggu),
       ],
     ),
     _GrupMenu(
-      judul: 'Data Pasien',
+      judul: 'Pasien',
+      bisaDilipat: true,
       item: [
-        _ItemMenu('Pasien', Icons.people_outline, AppRoutes.adminPasien),
-        _ItemMenu('Alergi Pasien', Icons.report_problem_outlined, AppRoutes.adminAlergi),
-        _ItemMenu('Riwayat Pasien', Icons.history, AppRoutes.adminRiwayatPasien),
-        _ItemMenu('Kehamilan', Icons.pregnant_woman_outlined, AppRoutes.adminKehamilan),
+        _ItemMenu('Pasien Baru', Icons.person_add_alt_outlined, AppRoutes.ownerLaporanPasienBaru),
+        _ItemMenu('Kunjungan Ulang', Icons.repeat_outlined, AppRoutes.ownerLaporanPasienKunjunganUlang),
+        _ItemMenu('Demografi', Icons.groups_outlined, AppRoutes.ownerLaporanPasienDemografi),
       ],
     ),
     _GrupMenu(
-      judul: 'Pengawasan',
+      judul: 'Klinis',
+      bisaDilipat: true,
       item: [
-        _ItemMenu('Kunjungan', Icons.event_note_outlined, AppRoutes.adminKunjungan),
-        _ItemMenu('Pemeriksaan', Icons.monitor_heart_outlined, AppRoutes.adminPemeriksaan),
-        _ItemMenu('Transaksi', Icons.receipt_long_outlined, AppRoutes.adminTransaksi),
-        _ItemMenu('Pembelian Obat', Icons.shopping_cart_outlined, AppRoutes.adminPembelianObat),
-        _ItemMenu('Penyesuaian Stok', Icons.tune_outlined, AppRoutes.adminPenyesuaianStok),
+        _ItemMenu('Imunisasi', Icons.vaccines_outlined, AppRoutes.ownerLaporanKlinisImunisasi),
+        _ItemMenu('KB', Icons.family_restroom_outlined, AppRoutes.ownerLaporanKlinisKb),
+        _ItemMenu('Kehamilan', Icons.pregnant_woman_outlined, AppRoutes.ownerLaporanKlinisKehamilan),
+        _ItemMenu('Diagnosa Terbanyak', Icons.biotech_outlined, AppRoutes.ownerLaporanKlinisDiagnosaTerbanyak),
+        _ItemMenu('Jadwal Kontrol', Icons.event_repeat_outlined, AppRoutes.ownerLaporanKlinisJadwalKontrol),
+      ],
+    ),
+    _GrupMenu(
+      judul: 'Kinerja',
+      bisaDilipat: true,
+      item: [
+        _ItemMenu('Kinerja Bidan', Icons.health_and_safety_outlined, AppRoutes.ownerLaporanKinerjaBidan),
+        _ItemMenu('Kinerja Staf', Icons.support_agent_outlined, AppRoutes.ownerLaporanKinerjaStaf),
+      ],
+    ),
+    _GrupMenu(
+      judul: 'Obat & Stok',
+      bisaDilipat: true,
+      item: [
+        _ItemMenu('Stok Obat', Icons.inventory_2_outlined, AppRoutes.ownerLaporanObatStok),
+        _ItemMenu('Stok Menipis', Icons.warning_amber_outlined, AppRoutes.ownerLaporanObatStokMenipis),
+        _ItemMenu('Obat Terlaris', Icons.trending_up_outlined, AppRoutes.ownerLaporanObatTerlaris),
+        _ItemMenu('Pembelian Obat', Icons.shopping_cart_outlined, AppRoutes.ownerLaporanObatPembelian),
+        _ItemMenu('Per Supplier', Icons.local_shipping_outlined, AppRoutes.ownerLaporanObatPerSupplier),
+        _ItemMenu('Penyesuaian Stok', Icons.tune_outlined, AppRoutes.ownerLaporanObatPenyesuaianStok),
       ],
     ),
   ];
@@ -157,10 +193,12 @@ class _ItemMenu {
 class _GrupMenu {
   final String? judul;
   final List<_ItemMenu> item;
+  final bool bisaDilipat; // true -> bisa dibuka/ditutup
 
   const _GrupMenu({
     this.judul,
     required this.item,
+    this.bisaDilipat = false,
   });
 }
 
@@ -206,6 +244,19 @@ class _Sidebar extends StatelessWidget {
 
     // Setelah logout, router otomatis mengarahkan ke /login.
     await context.read<AuthViewModel>().logout();
+  }
+
+  /// Apakah grup ini berisi menu yang sedang aktif?
+  bool _grupBerisiAktif(_GrupMenu grup) {
+    if (aktif == null) {
+      return false;
+    }
+    for (final item in grup.item) {
+      if (item.path == aktif!.path) {
+        return true;
+      }
+    }
+    return false;
   }
 
   /// Satu baris menu.
@@ -270,6 +321,22 @@ class _Sidebar extends StatelessWidget {
       if (grup.judul == null) {
         // Tanpa judul: langsung tampilkan menunya
         daftar.addAll(baris);
+      } else if (grup.bisaDilipat) {
+        // Dengan judul, bisa dibuka/ditutup
+        daftar.add(
+          ExpansionTile(
+            key: ValueKey(grup.judul),
+            title: Text(
+              grup.judul!,
+              style: tema.textTheme.labelLarge
+                  ?.copyWith(fontWeight: FontWeight.w600),
+            ),
+            initiallyExpanded: _grupBerisiAktif(grup),
+            shape: const Border(),
+            collapsedShape: const Border(),
+            children: baris,
+          ),
+        );
       } else {
         // Dengan judul biasa (selalu terbuka)
         daftar.add(
@@ -318,7 +385,7 @@ class _Sidebar extends StatelessWidget {
                   CircleAvatar(
                     backgroundColor: tema.colorScheme.primaryContainer,
                     foregroundColor: tema.colorScheme.onPrimaryContainer,
-                    child: const Icon(Icons.admin_panel_settings_outlined),
+                    child: const Icon(Icons.storefront_outlined),
                   ),
                   const SizedBox(width: AppSpacing.s3),
                   Expanded(
@@ -330,7 +397,7 @@ class _Sidebar extends StatelessWidget {
                           style: tema.textTheme.titleSmall
                               ?.copyWith(fontWeight: FontWeight.w700),
                         ),
-                        Text('Admin', style: tema.textTheme.bodySmall),
+                        Text('Owner', style: tema.textTheme.bodySmall),
                       ],
                     ),
                   ),

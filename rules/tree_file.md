@@ -86,14 +86,49 @@ lib/
 │   │   └── penyesuaian_stok_service.dart
 │   └── owner/
 │       ├── dashboard_service.dart
-│       └── laporan/
-│           ├── laporan_service.dart         # katalog, ringkasan, ekspor
-│           ├── laporan_keuangan_service.dart
-│           ├── laporan_kunjungan_service.dart
-│           ├── laporan_pasien_service.dart
-│           ├── laporan_klinis_service.dart
-│           ├── laporan_kinerja_service.dart
-│           └── laporan_obat_service.dart
+│       └── laporan/                         # 1 laporan = 1 service (nama sama dengan view model-nya)
+│           ├── laporan_katalog_service.dart
+│           ├── laporan_ringkasan_service.dart
+│           ├── laporan_ekspor_service.dart
+│           ├── keuangan/
+│           │   ├── pendapatan_harian_service.dart
+│           │   ├── pendapatan_bulanan_service.dart
+│           │   ├── pendapatan_tahunan_service.dart
+│           │   ├── pendapatan_per_layanan_service.dart
+│           │   ├── pendapatan_per_obat_service.dart
+│           │   ├── pendapatan_per_metode_bayar_service.dart
+│           │   ├── pendapatan_per_kasir_service.dart
+│           │   ├── daftar_transaksi_service.dart
+│           │   ├── transaksi_batal_service.dart
+│           │   ├── pengeluaran_pembelian_service.dart
+│           │   └── laba_rugi_service.dart
+│           ├── kunjungan/
+│           │   ├── kunjungan_harian_service.dart
+│           │   ├── kunjungan_bulanan_service.dart
+│           │   ├── kunjungan_per_layanan_service.dart
+│           │   ├── kunjungan_per_status_service.dart
+│           │   ├── jam_sibuk_service.dart
+│           │   └── rata_waktu_tunggu_service.dart
+│           ├── pasien/
+│           │   ├── pasien_baru_service.dart
+│           │   ├── pasien_kunjungan_ulang_service.dart
+│           │   └── demografi_pasien_service.dart
+│           ├── klinis/
+│           │   ├── imunisasi_service.dart
+│           │   ├── kb_service.dart
+│           │   ├── kehamilan_service.dart
+│           │   ├── diagnosa_terbanyak_service.dart
+│           │   └── jadwal_kontrol_service.dart
+│           ├── kinerja/
+│           │   ├── kinerja_bidan_service.dart
+│           │   └── kinerja_staf_service.dart
+│           └── obat/
+│               ├── stok_obat_service.dart
+│               ├── stok_menipis_service.dart
+│               ├── obat_terlaris_service.dart
+│               ├── pembelian_obat_service.dart
+│               ├── pembelian_per_supplier_service.dart
+│               └── penyesuaian_stok_service.dart
 │
 ├── view_models/                             # 1 VM per resource
 │   ├── base_view_model.dart
